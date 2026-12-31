@@ -13,6 +13,16 @@ npm run preview
 
 `--legacy-peer-deps` continua no `vercel.json` por compatibilidade; já não há dependência que exija a flag.
 
+## Página nova em teste: `/nova`
+
+Versão nova da página de vendas, publicada em `clickzz.com.br/nova` sem substituir a home. Fica fora dos buscadores (`noindex` em `nova/index.html`).
+
+- Entrada própria: `nova/index.html` + `src/nova/`. Usa Tailwind (só ali, em `src/nova/nova.css`) e não divide CSS com a home.
+- A página conta uma história só: o clique da Marina em um anúncio de travesseiro, das 23h47 ao pedido entregue.
+- Textos, planos, custos em moedas e links ficam em `src/nova/data.ts`. Preços e limites espelham a tabela `plans` do app.
+- Cenas em `src/nova/media`: cada vídeo parte da imagem de mesmo nome; o sufixo `-m` é o recorte 4:5 para o celular.
+- Para trocar a home por ela: mover a entrada para `index.html`, tirar o `noindex` e remover `hero-shell.ts`.
+
 ## Stack
 
 - Vite 8 + React 19 + TypeScript

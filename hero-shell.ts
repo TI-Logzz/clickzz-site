@@ -37,7 +37,9 @@ function shell() {
 export function heroShell(): Plugin {
   return {
     name: 'clickzz-hero-shell',
-    transformIndexHtml(html) {
+    transformIndexHtml(html, ctx) {
+      // Só na home: a página /nova tem o próprio HTML.
+      if (ctx.path.startsWith('/nova')) return html;
       return html.replace('<div id="root"></div>', `<div id="root">${shell()}</div>`);
     },
   };
