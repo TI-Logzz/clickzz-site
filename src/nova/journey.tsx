@@ -57,29 +57,26 @@ function Pinned() {
   );
 }
 
-/** No celular, uma cena embaixo da outra. */
+/** No celular, uma cena embaixo da outra: a cena de cinema em cima e a tela que ela está vendo subindo por baixo. */
 function Stacked() {
   return (
-    <ol className="grid gap-16 px-5 pb-24 md:px-8 lg:hidden">
+    <ol className="grid gap-20 px-5 pb-24 md:px-8 lg:hidden">
       {SCENES.map((s) => (
-        <li key={s.when} className="mx-auto w-full max-w-xl">
-          <div className="relative isolate flex aspect-[4/5] max-h-[70svh] w-full flex-col justify-end overflow-hidden rounded-3xl p-6">
-            <Film id={s.film} motion className="absolute inset-0 -z-20" />
-            <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,transparent_38%,#140b26e6_82%,#140b26)]" />
-            <p className="flex items-baseline gap-3">
-              <b className="tabular-nums text-lilac">{s.when}</b>
-              <span className="text-ink/85">{s.tool}</span>
-            </p>
-            <h3 className="mt-2 text-[1.75rem] font-bold leading-[1.1]">{s.title}</h3>
-          </div>
-          <p className="mt-5 text-pretty text-lg leading-relaxed text-soft">{s.body}</p>
-          {s.screen === 'page' && (
-            <div aria-hidden className="mt-7 flex justify-center">
+        <li key={s.when} className="mx-auto w-full max-w-md">
+          <p className="flex items-baseline gap-3 text-lg">
+            <b className="tabular-nums text-lilac">{s.when}</b>
+            <span className="text-ink/85">{s.tool}</span>
+          </p>
+          <h3 className="mt-2 text-[1.85rem] font-bold leading-[1.1]">{s.title}</h3>
+          <p className="mt-3 text-pretty text-lg leading-relaxed text-soft">{s.body}</p>
+          <div className="relative isolate mt-7 flex justify-center pt-[min(68vw,18rem)]">
+            <Film id={s.film} motion className="scene-fade absolute inset-x-0 top-0 -z-10 aspect-[4/5] rounded-t-3xl" />
+            <div aria-hidden className="rise">
               <Phone>
                 <Screen id={s.screen} />
               </Phone>
             </div>
-          )}
+          </div>
         </li>
       ))}
     </ol>

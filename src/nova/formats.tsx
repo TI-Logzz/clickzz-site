@@ -1,4 +1,4 @@
-import { useState, type ComponentType, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ComponentType, type ReactNode, type RefObject } from 'react';
 import { BarChart3, BookOpen, Check, ClipboardList, Flame, LayoutTemplate, MessageSquareText, PanelTopOpen, Presentation, Workflow, type LucideIcon } from 'lucide-react';
 import { ANSWERS } from './data';
 import { DeckDemo, EbookDemo, FormDemo, PageDemo, PopupDemo, QuizDemo } from './demos';
@@ -159,7 +159,7 @@ function Card({ f, i }: { f: Format; i: number }) {
     <article
       id={`tipo-${f.id}`}
       ref={ref}
-      className="relative isolate scroll-mt-20 overflow-hidden rounded-[28px] bg-deep text-ink shadow-[0_-8px_26px_-18px_#140b2673] lg:sticky lg:top-[84px] lg:grid lg:h-[max(520px,min(720px,calc(100svh-108px)))] lg:grid-rows-[minmax(0,1fr)] lg:grid-cols-[minmax(0,.62fr)_minmax(0,1fr)] lg:rounded-[36px]"
+      className="relative isolate scroll-mt-14 overflow-hidden rounded-[28px] bg-deep text-ink shadow-[0_-8px_26px_-18px_#140b2673] lg:sticky lg:top-[126px] lg:grid lg:h-[max(520px,min(720px,calc(100svh-146px)))] lg:grid-rows-[minmax(0,1fr)] lg:grid-cols-[minmax(0,.62fr)_minmax(0,1fr)] lg:rounded-[36px]"
       style={{ marginTop: i ? undefined : 0 }}
     >
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_0%_100%,#8a4dff5c,transparent),radial-gradient(50%_60%_at_40%_0%,#dc4bff2e,transparent)]" />
@@ -181,9 +181,84 @@ function Card({ f, i }: { f: Format; i: number }) {
   );
 }
 
+/** Qual cartão está em exibição e se a lista está na tela. */
+function useCurrent(list: RefObject<HTMLElement | null>) {
+  const [at, setAt] = useState(0);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      const el = list.current;
+      if (!el) return;
+      const { top, bottom } = el.getBoundingClientRect();
+      // O próximo assume quando ocupa metade da tela.
+      const shown = [...el.children].filter((c) => c.getBoundingClientRect().top < innerHeight / 2).length;
+      setAt(Math.max(0, shown - 1));
+      setOn(top <= 150 && bottom >= 260);
+    };
+    const ask = () => {
+      raf ||= requestAnimationFrame(read);
+    };
+    read();
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    return () => {
+      cancelAnimationFrame(raf);
+      removeEventListener('scroll', ask);
+      removeEventListener('resize', ask);
+    };
+  }, [list]);
+  return { at, on };
+}
+
+/** Faixa presa embaixo do menu, dizendo qual projeto está na tela. */
+function NowShowing({ at: i, on, go }: { at: number; on: boolean; go: (i: number) => void }) {
+  const { icon: Icon, name } = FORMATS[i]!;
+  return (
+    <div className={`fixed inset-x-0 top-[65px] z-40 border-b border-white/10 bg-night/95 text-ink backdrop-blur-md transition duration-300 ${!on ? 'invisible -translate-y-full opacity-0' : ''}`}>
+      <div className={`${wrap} lg:hidden`}>
+        <p className="flex h-12 items-center gap-2.5 text-lg font-bold">
+          <Icon className="size-5 text-lilac" />
+          <span key={i} className="swap">
+            {name}
+          </span>
+          <span className="ml-auto text-[15px] font-medium tabular-nums text-soft">
+            {i + 1} de {FORMATS.length}
+          </span>
+        </p>
+        <div aria-hidden className="grid grid-cols-6 gap-1.5 pb-2.5">
+          {FORMATS.map((f, n) => (
+            <i key={f.id} className={`h-[3px] rounded-full transition-colors duration-500 ${n <= i ? 'bg-lilac' : 'bg-white/25'}`} />
+          ))}
+        </div>
+      </div>
+      <nav aria-label="Projeto em exibição" className={`${wrap} hidden grid-cols-6 gap-2 lg:grid`}>
+        {FORMATS.map((f, n) => (
+          <button key={f.id} type="button" aria-current={n === i ? 'true' : undefined} onClick={() => go(n)} className={`relative flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap text-[15px] transition-colors ${n === i ? 'font-bold text-ink' : 'font-medium text-soft hover:text-ink'}`}>
+            <f.icon className={`size-[18px] shrink-0 ${n === i ? 'text-lilac' : ''}`} />
+            {f.name}
+            <span aria-hidden className={`absolute inset-x-0 bottom-0 h-[3px] rounded-full transition-colors duration-500 ${n === i ? 'bg-lilac' : ''}`} />
+          </button>
+        ))}
+      </nav>
+    </div>
+  );
+}
+
 /** Os tipos de projeto. Em telas largas, um cartão cobre o outro conforme a rolagem. */
 export function Formats(): ReactNode {
   const [hover, setHover] = useState(-1);
+  const list = useRef<HTMLDivElement>(null);
+  const { at, on } = useCurrent(list);
+  // Cartão preso à rolagem já conta como "na tela" para o navegador, então a posição é somada à mão.
+  const go = (i: number) => {
+    const el = list.current;
+    if (!el) return;
+    const cards = [...el.children] as HTMLElement[];
+    const before = cards.slice(0, i).reduce((sum, c) => sum + c.offsetHeight + parseFloat(getComputedStyle(el).rowGap), 0);
+    scrollTo({ top: el.getBoundingClientRect().top + scrollY + before - 126 });
+  };
   return (
     <section id="formatos" className="wash py-24 text-pen md:py-32">
       <div className={wrap}>
@@ -191,18 +266,19 @@ export function Formats(): ReactNode {
         <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-pensoft">Escolha o que quer criar, conte o que você vende e veja ficar pronto. Aqui, a mesma loja de travesseiros usa os seis.</p>
         <nav aria-label="Tipos de projeto" className="mt-9 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
           {FORMATS.map((f, i) => (
-            <a key={f.id} href={`#tipo-${f.id}`} onPointerEnter={() => setHover(i)} onPointerLeave={() => setHover(-1)} className={`flex min-h-14 items-center gap-2.5 rounded-2xl border px-4 text-[15px] font-bold leading-tight transition-colors ${hover === i ? 'border-[#6a22d8] bg-white text-[#6a22d8]' : 'border-pen/15'}`}>
+            <a key={f.id} href={`#tipo-${f.id}`} onClick={(e) => { e.preventDefault(); go(i); }} onPointerEnter={() => setHover(i)} onPointerLeave={() => setHover(-1)} className={`flex min-h-14 items-center gap-2.5 rounded-2xl border px-4 text-[15px] font-bold leading-tight transition-colors ${hover === i ? 'border-[#6a22d8] bg-white text-[#6a22d8]' : 'border-pen/15'}`}>
               <f.icon className="size-5 shrink-0 text-[#6a22d8]" />
               {f.name}
             </a>
           ))}
         </nav>
-        <div className="mt-8 grid gap-5 lg:gap-[12vh]">
+        <div ref={list} className="mt-8 grid gap-5 lg:gap-[12vh]">
           {FORMATS.map((f, i) => (
             <Card key={f.id} f={f} i={i} />
           ))}
         </div>
       </div>
+      <NowShowing at={at} on={on} go={go} />
     </section>
   );
 }
