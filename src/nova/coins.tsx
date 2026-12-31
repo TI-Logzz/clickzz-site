@@ -1,32 +1,7 @@
-import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { COIN_COSTS, COIN_FREE, COIN_LEDGER, COIN_PACKS } from "./data";
 import { Film } from "./film";
-import { brl, Title, useLoop, wrap } from "./kit";
-
-/** Leva o número exibido até o alvo, contando. */
-function useCount(to: number) {
-  const [shown, setShown] = useState(to),
-    now = useRef(to);
-  useEffect(() => {
-    const from = now.current,
-      start = performance.now();
-    if (from === to) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      now.current = to;
-      setShown(to);
-      return;
-    }
-    let raf = requestAnimationFrame(function tick(t) {
-      const k = Math.min(1, (t - start) / 800);
-      now.current = from + (to - from) * (1 - (1 - k) ** 3);
-      setShown(now.current);
-      if (k < 1) raf = requestAnimationFrame(tick);
-    });
-    return () => cancelAnimationFrame(raf);
-  }, [to]);
-  return Math.round(shown);
-}
+import { brl, Title, useCount, useLoop, wrap } from "./kit";
 
 const LAST = COIN_LEDGER.length - 1,
   LEFT = COIN_LEDGER.reduce((s, [, v]) => s + v, 0);

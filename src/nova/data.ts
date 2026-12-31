@@ -84,73 +84,6 @@ export const SCENES: { film: FilmId; screen: ScreenId; when: string; tool: strin
   },
 ];
 
-/** Quando usar cada tipo de projeto, sempre na mesma loja. */
-export const USES: { moment: string; tool: string; how: string; detail: string; img: string; /** Ponto horizontal que não pode sair do recorte. */ focus: number; alt: string }[] = [
-  {
-    moment: 'Já sabe o que quer',
-    tool: 'Página de venda',
-    how: 'Quem buscou “travesseiro ajustável” não precisa de rodeio. Mostre como a camada sai, o preço e o botão.',
-    detail: 'A IA escreve, cria as imagens e monta. Você publica no seu domínio.',
-    img: 'camada',
-    focus: 50,
-    alt: 'Mãos retirando uma camada de espuma do travesseiro ajustável',
-  },
-  {
-    moment: 'Está em dúvida entre opções',
-    tool: 'Quiz',
-    how: 'Três perguntas descobrem como a pessoa dorme e recomendam a altura certa, em vez de deixá-la escolher sozinha.',
-    detail: 'Cada resposta pode abrir um caminho diferente, com texto e oferta próprios.',
-    img: 'costas',
-    focus: 38,
-    alt: 'Homem dormindo de barriga para cima no travesseiro',
-  },
-  {
-    moment: 'Está quase saindo',
-    tool: 'Exit Popup',
-    how: '“E se eu não me adaptar?” Antes que ela feche a página, o popup conta que dá para testar por 30 noites.',
-    detail: 'Aparece na tentativa de saída, em páginas e quizzes, já com o visual do projeto.',
-    img: 'quase',
-    focus: 88,
-    alt: 'Mulher na cama, à noite, desviando o olhar do celular',
-  },
-  {
-    moment: 'Prefere conversar antes',
-    tool: 'Tracker de WhatsApp',
-    how: 'Ela quer perguntar do frete. O link abre o WhatsApp da loja e você continua sabendo de qual anúncio ela veio.',
-    detail: 'Registra a visita, dispara os seus pixels e identifica cada conversa com um código.',
-    img: 'toque',
-    focus: 78,
-    alt: 'Mulher sorrindo enquanto digita no celular',
-  },
-  {
-    moment: 'Precisa se apresentar primeiro',
-    tool: 'Formulário',
-    how: 'A loja procura revendedoras. Uma pergunta por tela, e você fica sabendo até de quem parou no meio.',
-    detail: 'Serve para mentoria, vaga, pesquisa e qualquer venda que começa por conhecer a pessoa.',
-    img: 'revenda',
-    focus: 62,
-    alt: 'Revendedora respondendo pelo celular ao lado de caixas e travesseiros',
-  },
-  {
-    moment: 'Quer aprender antes de comprar',
-    tool: 'E-book',
-    how: '“Sete noites para dormir melhor” entra como brinde no kit, ou como isca para quem ainda não está pronto.',
-    detail: 'Você aprova o sumário e o texto. A IA diagrama as páginas e entrega em PDF.',
-    img: 'ebook',
-    focus: 42,
-    alt: 'Tablet com a capa de um e-book sobre sono, apoiado no travesseiro',
-  },
-  {
-    moment: 'Está assistindo a você ao vivo',
-    tool: 'Apresentação',
-    how: 'Na live sobre sono, os slides conduzem do problema até a oferta, com notas para você não se perder.',
-    detail: 'Sai em PDF ou em HTML, com animações e modo de apresentar em tela cheia.',
-    img: 'aula',
-    focus: 52,
-    alt: 'Empreendedora apresentando uma aula ao vivo em um estúdio pequeno',
-  },
-];
-
 export const VERSUS = [
   ['Colocar no ar', 'Contratar designer, redator e programador, ou lutar com um editor em branco.', 'Você conta o que vende. A IA escreve, ilustra e monta.'],
   ['Falar com cada público', 'Uma página igual para todos, porque fazer outra dá trabalho.', 'Um quiz separa os públicos e leva cada um para a sua versão.'],
@@ -203,7 +136,7 @@ export const COIN_FREE = [
   'Montar quizzes e páginas do zero, bloco a bloco',
   'Trocar textos, cores e fotos na mão',
   'Publicar e usar o seu domínio',
-  'Mapa de calor, visitas e leads',
+  'Mapa de calor e analytics completo',
   'Testes A/B',
 ];
 /** O caminho da Marina com as 50 moedas do Starter. A primeira linha é a entrada do mês. */
@@ -226,6 +159,7 @@ export const FAQ = [
   ['Quanto tempo leva para ficar pronto?', 'Um quiz ou uma página costuma ficar pronto em minutos. Você acompanha as seções aparecendo na tela. Quanto mais seções e imagens, mais tempo leva.'],
   ['Dá para fazer algo com a conta grátis?', 'Dá. As 10 moedas de boas-vindas pagam um quiz de até 10 etapas ou uma página curta feita pela IA. E montar do zero, sem IA, não gasta moedas.'],
   ['Posso usar o meu domínio?', 'Pode. Você cadastra o domínio uma vez e escolhe quais projetos usam. O app mostra o passo a passo para cada provedor.'],
+  ['As páginas abrem rápido?', 'Sim. O visitante não vê tela de carregando: o conteúdo aparece primeiro, e os pixels e o popup entram depois.'],
   ['Funciona com os meus anúncios?', 'Funciona. Você instala os pixels da Meta e do TikTok ou o Google Tag Manager em cada projeto e acompanha as conversões da página.'],
   ['As moedas expiram?', 'As do plano se renovam a cada ciclo e não acumulam. As que você compra à parte não expiram.'],
   ['A Clickzz cria a minha oferta?', 'Ela monta a página a partir do que você contar. Se quiser a oferta pronta, com argumentos e objeções, crie na Brainzz e importe com um clique.'],

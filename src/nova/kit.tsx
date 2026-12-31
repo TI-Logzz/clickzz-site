@@ -64,3 +64,47 @@ export function Title({ children, sub, dark = true }: { children: ReactNode; sub
     </div>
   );
 }
+
+/** Leva o número exibido até o alvo, contando. */
+export function useCount(to: number) {
+  const [shown, setShown] = useState(to),
+    now = useRef(to);
+  useEffect(() => {
+    const from = now.current,
+      start = performance.now();
+    if (from === to) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      now.current = to;
+      setShown(to);
+      return;
+    }
+    let raf = requestAnimationFrame(function tick(t) {
+      const k = Math.min(1, (t - start) / 800);
+      now.current = from + (to - from) * (1 - (1 - k) ** 3);
+      setShown(now.current);
+      if (k < 1) raf = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [to]);
+  return Math.round(shown);
+}
+
+/** Desenha o conteúdo em `width` x `height` e encolhe até caber na largura disponível. */
+export function Fit({ width, height, children, className = '' }: { width: number; height: number; children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [k, setK] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setK(e!.contentRect.width / width));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [width]);
+  return (
+    <div ref={ref} className={`relative w-full overflow-hidden ${className}`} style={{ aspectRatio: `${width} / ${height}` }}>
+      <div className="absolute left-0 top-0 origin-top-left overflow-hidden" style={{ width, height, transform: `scale(${k || 1})`, opacity: k ? 1 : 0 }}>
+        {children}
+      </div>
+    </div>
+  );
+}

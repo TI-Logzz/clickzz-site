@@ -21,6 +21,7 @@ Versão nova da página de vendas, publicada em `clickzz.com.br/nova` sem substi
 - A página conta uma história só: o clique da Marina em um anúncio de travesseiro, das 23h47 ao pedido entregue.
 - Textos, planos, custos em moedas e links ficam em `src/nova/data.ts`. Preços e limites espelham a tabela `plans` do app.
 - Cenas em `src/nova/media`: cada vídeo parte da imagem de mesmo nome; o sufixo `-m` é o recorte 4:5 para o celular.
+- Tipos de projeto (`formats.tsx`): cada foto `media/cena-*.webp` tem a tela do aparelho transparente, e o projeto roda atrás dela em HTML (`scene.tsx` guarda a posição de cada tela; `demos.tsx`, o conteúdo).
 - Para trocar a home por ela: mover a entrada para `index.html`, tirar o `noindex` e remover `hero-shell.ts`.
 
 ## Stack

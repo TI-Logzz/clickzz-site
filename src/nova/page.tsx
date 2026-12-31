@@ -7,7 +7,9 @@ import { CatalogScreen, Phone, QuizScreen } from './phone';
 import { Journey } from './journey';
 import { Paths } from './paths';
 import { Build } from './build';
-import { Uses } from './uses';
+import { Formats } from './formats';
+import { Speed } from './speed';
+import { AbTest } from './ab';
 import { Insight } from './insight';
 import { Coins } from './coins';
 
@@ -18,12 +20,13 @@ function Header() {
         <a href="#topo" aria-label="Clickzz, início">
           <img src={media('logo.webp')} alt="Clickzz" className="h-7 w-auto" />
         </a>
-        <nav aria-label="Principal" className="hidden gap-8 text-[15px] text-soft lg:flex">
+        <nav aria-label="Principal" className="hidden whitespace-nowrap text-sm text-soft lg:flex lg:gap-4 xl:gap-8 xl:text-[15px]">
           {[
             ['#caminho', 'Como funciona'],
+            ['#formatos', 'Projetos'],
             ['#criacao', 'Criação com IA'],
-            ['#formatos', 'Formatos'],
             ['#dados', 'Resultados'],
+            ['#teste-ab', 'Teste A/B'],
             ['#planos', 'Planos'],
           ].map(([h, t]) => (
             <a key={h} href={h} className="hover:text-ink">
@@ -35,7 +38,7 @@ function Header() {
           <a href={LINKS.login} className="inline-flex min-h-11 items-center px-3 font-medium">
             Entrar
           </a>
-          <a href={LINKS.signup} className="btn btn-main !min-h-11 !px-4 text-[15px]">
+          <a href={LINKS.signup} className="btn btn-main !min-h-11 whitespace-nowrap !px-4 text-[15px]">
             <span>
               Criar conta<span className="hidden sm:inline"> grátis</span>
             </span>
@@ -184,10 +187,10 @@ function Connect() {
           <div>
             <h3 className="text-2xl font-bold">Depois do sim</h3>
             <p className="mt-6 flex h-8 items-center gap-6">
+              <img src={media('logzz.svg')} alt="Logzz" className="h-8 w-auto brightness-0 invert" />
               <img src={media('chatzz.webp')} alt="Chatzz" className="h-9 w-auto" />
-              <img src={media('coinzz.svg')} alt="Coinzz" className="h-6 w-auto brightness-0 invert" />
             </p>
-            <p className="mt-4 text-lg leading-relaxed text-soft">A conversa segue na Chatzz sabendo de qual página a pessoa veio. O upsell de um clique roda pela Coinzz. E os webhooks levam os dados para onde você quiser.</p>
+            <p className="mt-4 text-lg leading-relaxed text-soft">Vende pela Logzz? O botão da página leva ao seu checkout, e cada venda volta para a Clickzz com o valor. Os contatos seguem por webhook para a Chatzz ou para onde você quiser.</p>
           </div>
         </div>
         <div className="glass mt-14 grid gap-6 rounded-3xl p-6 sm:p-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-14">
@@ -319,9 +322,11 @@ export function NovaPage() {
         <Thesis />
         <Journey />
         <Paths />
-        <Uses />
+        <Formats />
         <Build />
+        <Speed />
         <Insight />
+        <AbTest />
         <Versus />
         <Connect />
         <Pricing />

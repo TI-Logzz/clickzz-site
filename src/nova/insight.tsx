@@ -1,4 +1,5 @@
 import { Check, Sparkles } from 'lucide-react';
+import { Analytics } from './analytics';
 import { FilmHead } from './build';
 import { media } from './film';
 import { useLoop, wrap } from './kit';
@@ -21,11 +22,11 @@ export function Insight() {
   return (
     <section id="dados" className="glow-flip">
       <FilmHead film="dados" title="De manhã, você vê onde cada clique parou." sub="A Marina comprou. Outras pessoas foram embora no meio. A Clickzz mostra em que ponto, explica o motivo e já deixa a correção pronta." />
+      <div className={`${wrap} relative pb-24 lg:-mt-16 lg:pb-32`}>
       <div
         ref={ref}
         role="img"
         aria-label="Exemplo: de 100 visitantes, 74 chegam à parte Como é feito e só 39 seguem adiante. A IA explica o motivo, propõe a mudança e, com a sua aprovação, coloca a versão nova para disputar com a atual."
-        className={`${wrap} relative pb-24 lg:-mt-16 lg:pb-32`}
       >
         <div aria-hidden className="grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
           <div className="glass rounded-3xl p-5 sm:p-7">
@@ -90,7 +91,9 @@ export function Insight() {
             </div>
           </div>
         </div>
+      </div>
         <p className="mt-9 max-w-3xl text-pretty text-lg leading-relaxed text-soft">A sua página atual continua como está. A mudança nasce em uma cópia, e o teste só começa quando você publica.</p>
+        <Analytics />
       </div>
     </section>
   );

@@ -73,7 +73,7 @@ function Stacked() {
             <h3 className="mt-2 text-[1.75rem] font-bold leading-[1.1]">{s.title}</h3>
           </div>
           <p className="mt-5 text-pretty text-lg leading-relaxed text-soft">{s.body}</p>
-          {(s.screen === 'quiz' || s.screen === 'page' || s.screen === 'popup') && (
+          {s.screen === 'page' && (
             <div aria-hidden className="mt-7 flex justify-center">
               <Phone>
                 <Screen id={s.screen} />
