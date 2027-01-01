@@ -1,0 +1,120 @@
+/* Estilos da home. A versão antiga (/versao-antiga) continua em src/index.css. */
+@import "tailwindcss" source(none);
+@source "./";
+/* Notebook com pouca altura: os cartões presos à rolagem precisam caber na tela. */
+@custom-variant short (@media (min-width: 64rem) and (max-height: 820px));
+@custom-variant snug (@media (min-width: 64rem) and (max-width: 79.99rem));
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-night: #140b26;
+  --color-deep: #190e30;
+  --color-line: #42305f;
+  --color-ink: #f8f5ff;
+  --color-soft: #c6bbdd;
+  --color-violet: #8a4dff;
+  --color-pink: #dc4bff;
+  --color-lilac: #cdaeff;
+  --color-sky: #6aa8ff;
+  --color-paper: #f8f5fe;
+  --color-pen: #21153b;
+  --color-pensoft: #62567c;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--color-night);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { letter-spacing: -0.022em; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 3px; }
+.btn {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 14px;
+  padding: 0 1.5rem;
+  font-weight: 700;
+  transition: transform 0.2s, background-color 0.2s;
+}
+.btn:active { transform: scale(0.98); }
+.btn-main { background: linear-gradient(110deg, #6a22d8, #9130ea 55%, #b32bd3); color: #fff; }
+.btn-main:hover { background: linear-gradient(110deg, #5b1bc0, #7f26d2 55%, #9f22bd); }
+.btn-line { border: 1px solid #6b5492; }
+.btn-line:hover { background: #ffffff14; }
+/* Brilhos da marca: violeta, magenta e azul. Sem filtro de desfoque, que pesa no celular. */
+.glow {
+  background:
+    radial-gradient(58% 44% at 0% 46%, #8a4dff70, transparent),
+    radial-gradient(56% 40% at 100% 58%, #dc4bff47, transparent),
+    radial-gradient(44% 24% at 88% 25%, #3a7bff4d, transparent), var(--color-deep);
+}
+.glow-flip {
+  background:
+    radial-gradient(58% 44% at 100% 46%, #8a4dff6b, transparent),
+    radial-gradient(56% 40% at 0% 58%, #dc4bff45, transparent),
+    radial-gradient(44% 24% at 12% 25%, #3a7bff47, transparent), var(--color-deep);
+}
+.glow-core {
+  background:
+    radial-gradient(46% 42% at 50% 54%, #b33bff52, transparent),
+    radial-gradient(42% 44% at 0% 54%, #8a4dff5c, transparent),
+    radial-gradient(42% 44% at 100% 54%, #3a7bff5c, transparent), var(--color-deep);
+}
+.wash {
+  background:
+    radial-gradient(44% 40% at 0% 42%, #8a4dff29, transparent),
+    radial-gradient(44% 40% at 100% 56%, #dc4bff1f, transparent), var(--color-paper);
+}
+.scene-down { mask-image: linear-gradient(to bottom, #000 58%, transparent); }
+.scene-fade { mask-image: linear-gradient(to bottom, #000 62%, transparent); }
+.scene-both { mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 58%, transparent); }
+.scene-side { mask-image: linear-gradient(to top, transparent, #000 14%); }
+@media (min-width: 64rem) { .scene-side { mask-image: linear-gradient(90deg, transparent, #000 13%); } }
+.scene-top { mask-image: linear-gradient(to bottom, transparent, #000 16%); }
+.ink-grad {
+  background: linear-gradient(100deg, #b48aff, #e27bff 55%, #8fbaff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-bottom: 0.08em;
+}
+.glass { background: linear-gradient(150deg, #ffffff1f, #ffffff0a); border: 1px solid #ffffff24; }
+.swap { animation: swap 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+@keyframes swap { from { opacity: 0; transform: translateY(10px); } }
+.tap::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  margin-top: -17px;
+  border-radius: 99px;
+  background: #8a4dff59;
+  animation: tap 1.5s ease-out infinite;
+}
+@keyframes tap { from { transform: scale(0.3); opacity: 1; } 75%, to { transform: scale(1.5); opacity: 0; } }
+.caret::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -0.15em; background: currentColor; animation: caret 1s steps(2) infinite; }
+@keyframes caret { to { opacity: 0; } }
+/* O celular sobe junto com a rolagem. Navegador sem suporte mostra parado, no lugar certo. */
+@supports (animation-timeline: view()) {
+  .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+}
+@keyframes rise { from { transform: translateY(72px); } }
+/* Folha do e-book virando. */
+.leaf { animation: leaf 1.25s cubic-bezier(0.5, 0, 0.2, 1) both; }
+@keyframes leaf { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
+.flow-line { stroke-dasharray: 7 6; animation: flow 1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -13; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .leaf { transform: rotateY(-180deg); }
+  html { scroll-behavior: auto; }
+}

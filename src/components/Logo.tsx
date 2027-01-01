@@ -5,7 +5,7 @@
  * os PNG maiores ficam como originais.
  */
 const RATIO = 4.05;
-const BASE = import.meta.env.BASE_URL;
+const BASE = '../'; // a página fica em /versao-antiga, um nível abaixo dos arquivos
 
 export function Logo({ height = 28, mark = false, light = false }: { height?: number; mark?: boolean; light?: boolean }) {
   if (mark) return <LogoMark size={height} />;
