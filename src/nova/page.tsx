@@ -216,6 +216,8 @@ function Pricing() {
   const k = cycle === 'monthly' ? 0 : 1;
   return (
     <section id="planos" className="glow py-24 md:py-32">
+      {/* Links antigos para clickzz.com.br/#prices continuam chegando aos planos. */}
+      <span id="prices" />
       <div className={wrap}>
         <div className="flex flex-wrap items-end justify-between gap-8">
           <Title sub="Os planos mudam em volume: quantos projetos ficam no ar, quantos contatos cabem e quantas moedas a IA tem para trabalhar.">Comece grátis. Cresça quando vender.</Title>

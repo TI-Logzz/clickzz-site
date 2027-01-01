@@ -1,4 +1,4 @@
-/* Estilos só da página /nova. A home continua em src/index.css. */
+/* Estilos da home. A versão antiga (/versao-antiga) continua em src/index.css. */
 @import "tailwindcss" source(none);
 @source "./";
 /* Notebook com pouca altura: os cartões presos à rolagem precisam caber na tela. */

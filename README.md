@@ -13,16 +13,17 @@ npm run preview
 
 `--legacy-peer-deps` continua no `vercel.json` por compatibilidade; já não há dependência que exija a flag.
 
-## Página nova em teste: `/nova`
+## Home e versão antiga
 
-Versão nova da página de vendas, publicada em `clickzz.com.br/nova` sem substituir a home. Fica fora dos buscadores (`noindex` em `nova/index.html`).
+A home (`clickzz.com.br`) é a página de vendas de 12/2026. A anterior fica em `clickzz.com.br/versao-antiga`, fora dos buscadores (`noindex`). O endereço de teste `/nova` redireciona para a home (`vercel.json`).
 
-- Entrada própria: `nova/index.html` + `src/nova/`. Usa Tailwind (só ali, em `src/nova/nova.css`) e não divide CSS com a home.
+- Home: `index.html` + `src/nova/`. Usa Tailwind (só ali, em `src/nova/nova.css`) e não divide CSS com a versão antiga.
+- Versão antiga: `versao-antiga/index.html` + `src/main.tsx`. Tudo abaixo de "Stack" neste arquivo descreve essa versão.
 - A página conta uma história só: o clique da Marina em um anúncio de travesseiro, das 23h47 ao pedido entregue.
 - Textos, planos, custos em moedas e links ficam em `src/nova/data.ts`. Preços e limites espelham a tabela `plans` do app.
 - Cenas em `src/nova/media`: cada vídeo parte da imagem de mesmo nome; o sufixo `-m` é o recorte 4:5 para o celular.
 - Tipos de projeto (`formats.tsx`): cada foto `media/cena-*.webp` tem a tela do aparelho transparente, e o projeto roda atrás dela em HTML (`scene.tsx` guarda a posição de cada tela; `demos.tsx`, o conteúdo).
-- Para trocar a home por ela: mover a entrada para `index.html`, tirar o `noindex` e remover `hero-shell.ts`.
+- Para remover a versão antiga: apagar `versao-antiga/`, `hero-shell.ts` e o que só ela usa em `src/`.
 
 ## Stack
 

@@ -3,7 +3,7 @@ import {
   siMeta, siTiktok, siGoogleads, siGoogletagmanager, siGooglesheets, siWhatsapp, siZapier, siMake, siN8n, siHubspot, siMailchimp, siShopify, siWoocommerce, siTelegram,
 } from 'simple-icons';
 
-const BASE = import.meta.env.BASE_URL;
+const BASE = '../'; // a página fica em /versao-antiga, um nível abaixo dos arquivos
 
 /** Marcas exibidas na seção de integrações (ícones oficiais via simple-icons; Logzz e Coinzz com os SVGs das próprias marcas). */
 export interface Brand { id: string; name: string; icon?: SimpleIcon; img?: string; ratio?: number; wide?: boolean; }

@@ -2,69 +2,22 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="./favicon.png" />
-    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#7524cd" />
-    <link rel="preload" href="./fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <style>
-      /* Fonte principal (latina, variável, auto-hospedada). Declarada aqui para a URL ser relativa ao documento. */
-      @font-face {
-        font-family: 'Inter Variable';
-        font-style: normal;
-        font-display: swap;
-        font-weight: 100 900;
-        src: url('./fonts/inter-latin-wght-normal.woff2') format('woff2');
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-      }
-      /* Substituta da Inter enquanto ela carrega: Arial com as métricas corrigidas para ocupar o mesmo espaço,
-         assim o texto que já veio no HTML não muda de quebra de linha quando a Inter chega. */
-      @font-face {
-        font-family: 'Inter Fallback';
-        font-weight: 100 500;
-        src: local('Arial'), local('ArialMT'), local('Helvetica');
-        size-adjust: 107.6%;
-        ascent-override: 90.44%;
-        descent-override: 22.52%;
-        line-gap-override: 0%;
-      }
-      /* títulos (600–800): o Arial Bold já é quase tão largo quanto a Inter em negrito */
-      @font-face {
-        font-family: 'Inter Fallback';
-        font-weight: 600 900;
-        src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold');
-        size-adjust: 101.9%;
-        ascent-override: 94.7%;
-        descent-override: 23.6%;
-        line-gap-override: 0%;
-      }
-      /* Primeira dobra no HTML (hero-shell.ts): no desktop o texto do hero entra animado quando o React monta,
-         então o bloco estático fica invisível ali; no celular ele aparece de imediato. */
-      @media (min-width: 961px) and (prefers-reduced-motion: no-preference) { .hero-shell .hero__copy { visibility: hidden; } }
-    </style>
-    <title>Clickzz — Transforme suas ideias em projetos de conversão com IA</title>
-    <meta name="description" content="Crie páginas de venda e quizzes completos a partir de uma simples descrição. A Clickzz estrutura, organiza e constrói seu projeto para você personalizar e publicar." />
-    <meta property="og:title" content="Clickzz — Builder de projetos de conversão com IA" />
-    <meta property="og:description" content="Crie páginas de venda e quizzes completos a partir de uma simples descrição." />
+    <link rel="canonical" href="https://www.clickzz.com.br/" />
+    <meta name="theme-color" content="#140b26" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Clickzz: páginas e quizzes que transformam cliques em vendas</title>
+    <meta name="description" content="Conte o que você vende e a IA monta a página ou o quiz em minutos. Depois, a Clickzz mostra onde cada visitante desistiu e corrige com você." />
+    <meta property="og:title" content="Clickzz: páginas e quizzes que transformam cliques em vendas" />
+    <meta property="og:description" content="Conte o que você vende e a IA monta a página ou o quiz em minutos." />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.clickzz.com.br/" />
+    <style>body { margin: 0; background: #140b26; }</style>
   </head>
   <body>
-    <script>
-      // Recuperação de cache antigo: se o script/CSS principal de um build anterior não existir mais (404),
-      // recarrega uma única vez para buscar o index.html atual. Evita a "tela branca" após um deploy.
-      window.addEventListener('error', function (e) {
-        var t = e.target;
-        if (!t || (t.tagName !== 'SCRIPT' && t.tagName !== 'LINK')) return;
-        var flag = null; try { flag = sessionStorage.getItem('czz-reloaded'); } catch (_) {}
-        if (!flag) { try { sessionStorage.setItem('czz-reloaded', '1'); } catch (_) {} location.reload(); return; }
-        var box = document.createElement('div');
-        box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;background:#fff;color:#7f1d1d;border:1px solid #fecaca;border-radius:12px;padding:12px 14px;font:13px/1.4 system-ui,sans-serif';
-        box.textContent = 'Não foi possível carregar um arquivo da página: ' + (t.src || t.href || '');
-        document.body.appendChild(box);
-      }, true);
-    </script>
     <div id="root"></div>
-    <noscript><p style="font-family:system-ui;padding:24px">Ative o JavaScript para ver esta página.</p></noscript>
-    <script type="module" src="/src/main.tsx"></script>
+    <noscript><p style="font-family: system-ui; padding: 24px; color: #fff">Ative o JavaScript para ver esta página.</p></noscript>
+    <script type="module" src="/src/nova/main.tsx"></script>
   </body>
 </html>
